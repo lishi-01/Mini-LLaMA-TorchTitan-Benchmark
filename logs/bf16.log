@@ -1,0 +1,140 @@
++ NGPU=1
++ export LOG_RANK=0
++ LOG_RANK=0
++ MODULE=llama3
++ CONFIG=llama3_debugmodel
++ COMM_MODE=
++ TORCHFT_LIGHTHOUSE=http://localhost:29510
++ '[' -n '' ']'
++ PYTORCH_ALLOC_CONF=expandable_segments:True
++ TORCHFT_LIGHTHOUSE=http://localhost:29510
++ torchrun --nproc_per_node=1 --rdzv_backend c10d --rdzv_endpoint=localhost:0 --local-ranks-filter 0 --role rank --tee 3 -m torchtitan.train --module llama3 --config llama3_debugmodel --training.steps 100 --training.dtype bfloat16 --activation-checkpoint.mode none
+[rank0]:/root/autodl-tmp/envs/torchtitan/lib/python3.11/site-packages/torchdata/stateful_dataloader/stateful_dataloader.py:379: UserWarning: 'set_vital' is deprecated, please do not call
+[rank0]:  torch.set_vital("Dataloader", "enabled", "True")  # type: ignore[attr-defined]
+[rank0]:[titan] 2026-05-17 20:26:00,304 - root - INFO - torchtitan version: 0.2.2 (0.0.0 means __version__ is not defined correctly).
+[rank0]:[titan] 2026-05-17 20:26:00,365 - torchtitan.observability.structured_logger.jsonl_handler - INFO - Structured logging -> JSONL: /root/autodl-tmp/torchtitan/outputs/structured_logs/training.global_rank_0.20260517-202600-U9ZOTV.jsonl
+[rank0]:[titan] 2026-05-17 20:26:00,494 - root - WARNING - ENV[TORCH_NCCL_ASYNC_ERROR_HANDLING] = 1 will be overridden to 3 based on job config
+[rank0]:[titan] 2026-05-17 20:26:00,535 - root - INFO - [GC] Initial GC collection took 0.00 seconds
+[rank0]:[titan] 2026-05-17 20:26:00,535 - root - INFO - Loading tokenizer from tokenizer.json
+[rank0]:[titan] 2026-05-17 20:26:00,542 - root - INFO - Preparing c4_test dataset from tests/assets/c4_test
+[rank0]:[titan] 2026-05-17 20:26:00,569 - root - INFO - Building llama3 debugmodel
+[rank0]:[titan] 2026-05-17 20:26:00,590 - root - INFO - CUDA capacity: NVIDIA GeForce RTX 5090 with 31.36GiB memory
+[rank0]:[titan] 2026-05-17 20:26:00,591 - root - WARNING - Error running lspci: [Errno 2] No such file or directory: 'lspci', fallback to use device_name
+[rank0]:[titan] 2026-05-17 20:26:00,592 - root - WARNING - Peak flops undefined for: NVIDIA GeForce RTX 5090, fallback to A100
+[rank0]:[titan] 2026-05-17 20:26:00,592 - root - INFO - [34mModel llama3 debugmodel [31msize: 6,163,712 total parameters[39m
+[rank0]:[titan] 2026-05-17 20:26:00,592 - root - INFO - Building device mesh with parallelism: pp=1, dp_replicate=1, dp_shard=1, cp=1, tp=1, ep=1
+[rank0]:[titan] 2026-05-17 20:26:00,616 - root - INFO - Successfully created meshes with active dimensions: []
+[rank0]:[titan] 2026-05-17 20:26:00,635 - root - INFO - Applied FSDP to the model
+[rank0]:[titan] 2026-05-17 20:26:01,227 - root - WARNING - Error running lspci: [Errno 2] No such file or directory: 'lspci', fallback to use device_name
+[rank0]:[titan] 2026-05-17 20:26:01,227 - root - WARNING - Peak flops undefined for: NVIDIA GeForce RTX 5090, fallback to A100
+[rank0]:[titan] 2026-05-17 20:26:01,227 - root - INFO - Peak FLOPS used for computing MFU: 3.120e+14
+[rank0]:[titan] 2026-05-17 20:26:01,228 - root - INFO - CUDA memory usage for model: 0.02GiB(0.06%)
+[rank0]:[titan] 2026-05-17 20:26:01,228 - root - WARNING - model.safetensors.index.json not found at hf_assets_path: ./tests/assets/tokenizer/model.safetensors.index.json.                     Defaulting to saving a single safetensors file if checkpoint is saved in HF format
+[rank0]:[titan] 2026-05-17 20:26:01,231 - root - INFO - Trainer is initialized with local batch size 8, global batch size 8, gradient accumulation steps 1, sequence length 2048, total steps 100 (warmup 2)
+[rank0]:[titan] 2026-05-17 20:26:01,232 - root - INFO - Training starts at step 1
+[rank0]:[titan] 2026-05-17 20:26:01,854 - root - INFO - [31mstep:  1  [32mloss:  8.16420  [38;2;180;60;0mgrad_norm:  1.3594  [38;2;54;234;195mmemory:  1.17GiB(3.74%)  [34mtps: 12,975  [36mtflops: 0.93  [35mmfu: 0.30%[39m
+[rank0]:[titan] 2026-05-17 20:26:01,855 - root - INFO - Synchronizing and adjusting timeout for all ProcessGroups to 0:01:40
+[rank0]:[titan] 2026-05-17 20:26:01,917 - root - INFO - [31mstep:  2  [32mloss:  7.86038  [38;2;180;60;0mgrad_norm:  1.4062  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 262,996  [36mtflops: 18.83  [35mmfu: 6.03%[39m
+[rank0]:[titan] 2026-05-17 20:26:01,984 - root - INFO - [31mstep:  3  [32mloss:  7.20993  [38;2;180;60;0mgrad_norm:  1.7031  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 246,275  [36mtflops: 17.63  [35mmfu: 5.65%[39m
+[rank0]:[titan] 2026-05-17 20:26:02,060 - root - INFO - [31mstep:  4  [32mloss:  6.47927  [38;2;180;60;0mgrad_norm:  2.0938  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 216,093  [36mtflops: 15.47  [35mmfu: 4.96%[39m
+[rank0]:[titan] 2026-05-17 20:26:02,147 - root - INFO - [31mstep:  5  [32mloss:  5.41971  [38;2;180;60;0mgrad_norm:  2.5312  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 189,737  [36mtflops: 13.58  [35mmfu: 4.35%[39m
+[rank0]:[titan] 2026-05-17 20:26:02,246 - root - INFO - [31mstep:  6  [32mloss:  4.78350  [38;2;180;60;0mgrad_norm:  2.4062  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 166,644  [36mtflops: 11.93  [35mmfu: 3.82%[39m
+[rank0]:[titan] 2026-05-17 20:26:02,340 - root - INFO - [31mstep:  7  [32mloss:  4.33657  [38;2;180;60;0mgrad_norm:  2.2656  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 174,933  [36mtflops: 12.52  [35mmfu: 4.01%[39m
+[rank0]:[titan] 2026-05-17 20:26:02,439 - root - INFO - [31mstep:  8  [32mloss:  4.06666  [38;2;180;60;0mgrad_norm:  2.0000  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 165,982  [36mtflops: 11.88  [35mmfu: 3.81%[39m
+[rank0]:[titan] 2026-05-17 20:26:02,546 - root - INFO - [31mstep:  9  [32mloss:  4.37801  [38;2;180;60;0mgrad_norm:  1.4297  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 153,907  [36mtflops: 11.02  [35mmfu: 3.53%[39m
+[rank0]:[titan] 2026-05-17 20:26:02,646 - root - INFO - [31mstep: 10  [32mloss:  3.72054  [38;2;180;60;0mgrad_norm:  1.6172  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 164,049  [36mtflops: 11.74  [35mmfu: 3.76%[39m
+[rank0]:[titan] 2026-05-17 20:26:02,753 - root - INFO - [31mstep: 11  [32mloss:  3.56289  [38;2;180;60;0mgrad_norm:  1.2656  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 154,832  [36mtflops: 11.08  [35mmfu: 3.55%[39m
+[rank0]:[titan] 2026-05-17 20:26:02,860 - root - INFO - [31mstep: 12  [32mloss:  3.37441  [38;2;180;60;0mgrad_norm:  1.0781  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 152,949  [36mtflops: 10.95  [35mmfu: 3.51%[39m
+[rank0]:[titan] 2026-05-17 20:26:02,972 - root - INFO - [31mstep: 13  [32mloss:  3.30626  [38;2;180;60;0mgrad_norm:  0.9414  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 147,260  [36mtflops: 10.54  [35mmfu: 3.38%[39m
+[rank0]:[titan] 2026-05-17 20:26:03,070 - root - INFO - [31mstep: 14  [32mloss:  3.25324  [38;2;180;60;0mgrad_norm:  0.8359  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 168,331  [36mtflops: 12.05  [35mmfu: 3.86%[39m
+[rank0]:[titan] 2026-05-17 20:26:03,181 - root - INFO - [31mstep: 15  [32mloss:  3.13244  [38;2;180;60;0mgrad_norm:  0.6523  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 148,960  [36mtflops: 10.66  [35mmfu: 3.42%[39m
+[rank0]:[titan] 2026-05-17 20:26:03,291 - root - INFO - [31mstep: 16  [32mloss:  3.14033  [38;2;180;60;0mgrad_norm:  0.5781  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 149,594  [36mtflops: 10.71  [35mmfu: 3.43%[39m
+[rank0]:[titan] 2026-05-17 20:26:03,405 - root - INFO - [31mstep: 17  [32mloss:  3.01458  [38;2;180;60;0mgrad_norm:  0.7461  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 145,110  [36mtflops: 10.39  [35mmfu: 3.33%[39m
+[rank0]:[titan] 2026-05-17 20:26:03,515 - root - INFO - [31mstep: 18  [32mloss:  2.94856  [38;2;180;60;0mgrad_norm:  0.5781  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 149,807  [36mtflops: 10.72  [35mmfu: 3.44%[39m
+[rank0]:[titan] 2026-05-17 20:26:03,633 - root - INFO - [31mstep: 19  [32mloss:  3.10448  [38;2;180;60;0mgrad_norm:  0.6914  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 139,193  [36mtflops: 9.96  [35mmfu: 3.19%[39m
+[rank0]:[titan] 2026-05-17 20:26:03,733 - root - INFO - [31mstep: 20  [32mloss:  2.90905  [38;2;180;60;0mgrad_norm:  0.4609  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 165,889  [36mtflops: 11.88  [35mmfu: 3.81%[39m
+[rank0]:[titan] 2026-05-17 20:26:03,842 - root - INFO - [31mstep: 21  [32mloss:  2.98823  [38;2;180;60;0mgrad_norm:  0.4863  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 149,819  [36mtflops: 10.72  [35mmfu: 3.44%[39m
+[rank0]:[titan] 2026-05-17 20:26:03,952 - root - INFO - [31mstep: 22  [32mloss:  2.97811  [38;2;180;60;0mgrad_norm:  0.4941  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 150,976  [36mtflops: 10.81  [35mmfu: 3.46%[39m
+[rank0]:[titan] 2026-05-17 20:26:04,063 - root - INFO - [31mstep: 23  [32mloss:  3.01443  [38;2;180;60;0mgrad_norm:  0.4238  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 148,373  [36mtflops: 10.62  [35mmfu: 3.40%[39m
+[rank0]:[titan] 2026-05-17 20:26:04,183 - root - INFO - [31mstep: 24  [32mloss:  2.96947  [38;2;180;60;0mgrad_norm:  0.3555  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 136,389  [36mtflops: 9.76  [35mmfu: 3.13%[39m
+[rank0]:[titan] 2026-05-17 20:26:04,298 - root - INFO - [31mstep: 25  [32mloss:  2.91095  [38;2;180;60;0mgrad_norm:  0.5039  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 144,377  [36mtflops: 10.34  [35mmfu: 3.31%[39m
+[rank0]:[titan] 2026-05-17 20:26:04,417 - root - INFO - [31mstep: 26  [32mloss:  2.83418  [38;2;180;60;0mgrad_norm:  0.3965  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 138,204  [36mtflops: 9.89  [35mmfu: 3.17%[39m
+[rank0]:[titan] 2026-05-17 20:26:04,515 - root - INFO - [31mstep: 27  [32mloss:  2.88529  [38;2;180;60;0mgrad_norm:  0.4648  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 167,374  [36mtflops: 11.98  [35mmfu: 3.84%[39m
+[rank0]:[titan] 2026-05-17 20:26:04,622 - root - INFO - [31mstep: 28  [32mloss:  2.90301  [38;2;180;60;0mgrad_norm:  0.3945  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 153,674  [36mtflops: 11.00  [35mmfu: 3.53%[39m
+[rank0]:[titan] 2026-05-17 20:26:04,730 - root - INFO - [31mstep: 29  [32mloss:  2.87421  [38;2;180;60;0mgrad_norm:  0.3652  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 152,785  [36mtflops: 10.94  [35mmfu: 3.51%[39m
+[rank0]:[titan] 2026-05-17 20:26:04,841 - root - INFO - [31mstep: 30  [32mloss:  2.92527  [38;2;180;60;0mgrad_norm:  0.4414  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 149,073  [36mtflops: 10.67  [35mmfu: 3.42%[39m
+[rank0]:[titan] 2026-05-17 20:26:04,953 - root - INFO - [31mstep: 31  [32mloss:  2.84476  [38;2;180;60;0mgrad_norm:  0.3965  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 147,305  [36mtflops: 10.54  [35mmfu: 3.38%[39m
+[rank0]:[titan] 2026-05-17 20:26:05,065 - root - INFO - [31mstep: 32  [32mloss:  2.76117  [38;2;180;60;0mgrad_norm:  0.4766  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 146,273  [36mtflops: 10.47  [35mmfu: 3.36%[39m
+[rank0]:[titan] 2026-05-17 20:26:05,174 - root - INFO - [31mstep: 33  [32mloss:  2.74531  [38;2;180;60;0mgrad_norm:  0.3809  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 151,698  [36mtflops: 10.86  [35mmfu: 3.48%[39m
+[rank0]:[titan] 2026-05-17 20:26:05,285 - root - INFO - [31mstep: 34  [32mloss:  2.77579  [38;2;180;60;0mgrad_norm:  0.4473  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 148,278  [36mtflops: 10.61  [35mmfu: 3.40%[39m
+[rank0]:[titan] 2026-05-17 20:26:05,399 - root - INFO - [31mstep: 35  [32mloss:  2.88011  [38;2;180;60;0mgrad_norm:  0.4043  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 144,333  [36mtflops: 10.33  [35mmfu: 3.31%[39m
+[rank0]:[titan] 2026-05-17 20:26:05,506 - root - INFO - [31mstep: 36  [32mloss:  2.78078  [38;2;180;60;0mgrad_norm:  0.3125  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 154,508  [36mtflops: 11.06  [35mmfu: 3.55%[39m
+[rank0]:[titan] 2026-05-17 20:26:05,615 - root - INFO - [31mstep: 37  [32mloss:  2.71853  [38;2;180;60;0mgrad_norm:  0.4434  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 150,373  [36mtflops: 10.76  [35mmfu: 3.45%[39m
+[rank0]:[titan] 2026-05-17 20:26:05,725 - root - INFO - [31mstep: 38  [32mloss:  2.86539  [38;2;180;60;0mgrad_norm:  0.4121  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 149,735  [36mtflops: 10.72  [35mmfu: 3.44%[39m
+[rank0]:[titan] 2026-05-17 20:26:05,846 - root - INFO - [31mstep: 39  [32mloss:  2.79864  [38;2;180;60;0mgrad_norm:  0.4043  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 137,098  [36mtflops: 9.81  [35mmfu: 3.15%[39m
+[rank0]:[titan] 2026-05-17 20:26:05,960 - root - INFO - [31mstep: 40  [32mloss:  2.86120  [38;2;180;60;0mgrad_norm:  0.4121  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 143,679  [36mtflops: 10.29  [35mmfu: 3.30%[39m
+[rank0]:[titan] 2026-05-17 20:26:06,071 - root - INFO - [31mstep: 41  [32mloss:  2.82824  [38;2;180;60;0mgrad_norm:  0.4336  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 148,150  [36mtflops: 10.61  [35mmfu: 3.40%[39m
+[rank0]:[titan] 2026-05-17 20:26:06,189 - root - INFO - [31mstep: 42  [32mloss:  2.87967  [38;2;180;60;0mgrad_norm:  0.4375  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 140,015  [36mtflops: 10.02  [35mmfu: 3.21%[39m
+[rank0]:[titan] 2026-05-17 20:26:06,302 - root - INFO - [31mstep: 43  [32mloss:  2.80828  [38;2;180;60;0mgrad_norm:  0.4297  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 145,875  [36mtflops: 10.44  [35mmfu: 3.35%[39m
+[rank0]:[titan] 2026-05-17 20:26:06,407 - root - INFO - [31mstep: 44  [32mloss:  2.94096  [38;2;180;60;0mgrad_norm:  0.4746  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 156,392  [36mtflops: 11.20  [35mmfu: 3.59%[39m
+[rank0]:[titan] 2026-05-17 20:26:06,535 - root - INFO - [31mstep: 45  [32mloss:  2.93545  [38;2;180;60;0mgrad_norm:  0.3613  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 129,356  [36mtflops: 9.26  [35mmfu: 2.97%[39m
+[rank0]:[titan] 2026-05-17 20:26:06,629 - root - INFO - [31mstep: 46  [32mloss:  2.86779  [38;2;180;60;0mgrad_norm:  0.3926  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 174,186  [36mtflops: 12.47  [35mmfu: 4.00%[39m
+[rank0]:[titan] 2026-05-17 20:26:06,744 - root - INFO - [31mstep: 47  [32mloss:  2.73170  [38;2;180;60;0mgrad_norm:  0.5312  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 143,252  [36mtflops: 10.25  [35mmfu: 3.29%[39m
+[rank0]:[titan] 2026-05-17 20:26:06,856 - root - INFO - [31mstep: 48  [32mloss:  2.88203  [38;2;180;60;0mgrad_norm:  0.4609  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 146,876  [36mtflops: 10.51  [35mmfu: 3.37%[39m
+[rank0]:[titan] 2026-05-17 20:26:06,977 - root - INFO - [31mstep: 49  [32mloss:  2.81224  [38;2;180;60;0mgrad_norm:  0.5625  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 136,492  [36mtflops: 9.77  [35mmfu: 3.13%[39m
+[rank0]:[titan] 2026-05-17 20:26:06,992 - root - INFO - [GC] Performing periodic GC collection took 0.01 seconds
+[rank0]:[titan] 2026-05-17 20:26:07,088 - root - INFO - [31mstep: 50  [32mloss:  2.91960  [38;2;180;60;0mgrad_norm:  0.5273  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 148,002  [36mtflops: 10.59  [35mmfu: 3.40%[39m
+[rank0]:[titan] 2026-05-17 20:26:07,197 - root - INFO - [31mstep: 51  [32mloss:  2.83291  [38;2;180;60;0mgrad_norm:  0.3965  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 151,963  [36mtflops: 10.88  [35mmfu: 3.49%[39m
+[rank0]:[titan] 2026-05-17 20:26:07,312 - root - INFO - [31mstep: 52  [32mloss:  2.81850  [38;2;180;60;0mgrad_norm:  0.5508  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 142,368  [36mtflops: 10.19  [35mmfu: 3.27%[39m
+[rank0]:[titan] 2026-05-17 20:26:07,415 - root - INFO - [31mstep: 53  [32mloss:  2.83810  [38;2;180;60;0mgrad_norm:  0.4746  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 161,360  [36mtflops: 11.55  [35mmfu: 3.70%[39m
+[rank0]:[titan] 2026-05-17 20:26:07,529 - root - INFO - [31mstep: 54  [32mloss:  2.77478  [38;2;180;60;0mgrad_norm:  0.7500  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 144,308  [36mtflops: 10.33  [35mmfu: 3.31%[39m
+[rank0]:[titan] 2026-05-17 20:26:07,636 - root - INFO - [31mstep: 55  [32mloss:  2.73597  [38;2;180;60;0mgrad_norm:  0.5312  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 153,940  [36mtflops: 11.02  [35mmfu: 3.53%[39m
+[rank0]:[titan] 2026-05-17 20:26:07,743 - root - INFO - [31mstep: 56  [32mloss:  2.85101  [38;2;180;60;0mgrad_norm:  0.3789  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 153,929  [36mtflops: 11.02  [35mmfu: 3.53%[39m
+[rank0]:[titan] 2026-05-17 20:26:07,850 - root - INFO - [31mstep: 57  [32mloss:  2.80495  [38;2;180;60;0mgrad_norm:  0.4961  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 153,285  [36mtflops: 10.97  [35mmfu: 3.52%[39m
+[rank0]:[titan] 2026-05-17 20:26:07,962 - root - INFO - [31mstep: 58  [32mloss:  2.83810  [38;2;180;60;0mgrad_norm:  0.3926  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 147,977  [36mtflops: 10.59  [35mmfu: 3.40%[39m
+[rank0]:[titan] 2026-05-17 20:26:08,073 - root - INFO - [31mstep: 59  [32mloss:  2.91031  [38;2;180;60;0mgrad_norm:  0.6172  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 147,546  [36mtflops: 10.56  [35mmfu: 3.39%[39m
+[rank0]:[titan] 2026-05-17 20:26:08,182 - root - INFO - [31mstep: 60  [32mloss:  2.77975  [38;2;180;60;0mgrad_norm:  0.4297  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 151,090  [36mtflops: 10.82  [35mmfu: 3.47%[39m
+[rank0]:[titan] 2026-05-17 20:26:08,291 - root - INFO - [31mstep: 61  [32mloss:  2.78324  [38;2;180;60;0mgrad_norm:  0.3984  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 151,451  [36mtflops: 10.84  [35mmfu: 3.47%[39m
+[rank0]:[titan] 2026-05-17 20:26:08,407 - root - INFO - [31mstep: 62  [32mloss:  2.88312  [38;2;180;60;0mgrad_norm:  0.3730  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 142,485  [36mtflops: 10.20  [35mmfu: 3.27%[39m
+[rank0]:[titan] 2026-05-17 20:26:08,514 - root - INFO - [31mstep: 63  [32mloss:  2.83610  [38;2;180;60;0mgrad_norm:  0.4141  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 153,510  [36mtflops: 10.99  [35mmfu: 3.52%[39m
+[rank0]:[titan] 2026-05-17 20:26:08,625 - root - INFO - [31mstep: 64  [32mloss:  2.82790  [38;2;180;60;0mgrad_norm:  0.4355  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 148,257  [36mtflops: 10.61  [35mmfu: 3.40%[39m
+[rank0]:[titan] 2026-05-17 20:26:08,751 - root - INFO - [31mstep: 65  [32mloss:  2.84450  [38;2;180;60;0mgrad_norm:  0.4414  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 130,719  [36mtflops: 9.36  [35mmfu: 3.00%[39m
+[rank0]:[titan] 2026-05-17 20:26:08,863 - root - INFO - [31mstep: 66  [32mloss:  2.77159  [38;2;180;60;0mgrad_norm:  0.6328  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 147,389  [36mtflops: 10.55  [35mmfu: 3.38%[39m
+[rank0]:[titan] 2026-05-17 20:26:08,971 - root - INFO - [31mstep: 67  [32mloss:  2.78067  [38;2;180;60;0mgrad_norm:  0.3867  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 152,146  [36mtflops: 10.89  [35mmfu: 3.49%[39m
+[rank0]:[titan] 2026-05-17 20:26:09,080 - root - INFO - [31mstep: 68  [32mloss:  2.74273  [38;2;180;60;0mgrad_norm:  0.4785  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 151,703  [36mtflops: 10.86  [35mmfu: 3.48%[39m
+[rank0]:[titan] 2026-05-17 20:26:09,191 - root - INFO - [31mstep: 69  [32mloss:  2.80518  [38;2;180;60;0mgrad_norm:  0.4590  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 147,688  [36mtflops: 10.57  [35mmfu: 3.39%[39m
+[rank0]:[titan] 2026-05-17 20:26:09,300 - root - INFO - [31mstep: 70  [32mloss:  2.72418  [38;2;180;60;0mgrad_norm:  0.4121  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 151,437  [36mtflops: 10.84  [35mmfu: 3.47%[39m
+[rank0]:[titan] 2026-05-17 20:26:09,421 - root - INFO - [31mstep: 71  [32mloss:  2.77449  [38;2;180;60;0mgrad_norm:  0.4473  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 136,807  [36mtflops: 9.79  [35mmfu: 3.14%[39m
+[rank0]:[titan] 2026-05-17 20:26:09,525 - root - INFO - [31mstep: 72  [32mloss:  2.81355  [38;2;180;60;0mgrad_norm:  0.5430  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 158,515  [36mtflops: 11.35  [35mmfu: 3.64%[39m
+[rank0]:[titan] 2026-05-17 20:26:09,644 - root - INFO - [31mstep: 73  [32mloss:  2.89028  [38;2;180;60;0mgrad_norm:  0.4355  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 137,699  [36mtflops: 9.86  [35mmfu: 3.16%[39m
+[rank0]:[titan] 2026-05-17 20:26:09,712 - root - INFO - [31mstep: 74  [32mloss:  2.74782  [38;2;180;60;0mgrad_norm:  0.4707  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 243,228  [36mtflops: 17.41  [35mmfu: 5.58%[39m
+[rank0]:[titan] 2026-05-17 20:26:09,798 - root - INFO - [31mstep: 75  [32mloss:  2.75752  [38;2;180;60;0mgrad_norm:  0.3164  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 192,290  [36mtflops: 13.77  [35mmfu: 4.41%[39m
+[rank0]:[titan] 2026-05-17 20:26:09,895 - root - INFO - [31mstep: 76  [32mloss:  2.81077  [38;2;180;60;0mgrad_norm:  0.4883  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 170,229  [36mtflops: 12.19  [35mmfu: 3.91%[39m
+[rank0]:[titan] 2026-05-17 20:26:10,000 - root - INFO - [31mstep: 77  [32mloss:  2.82791  [38;2;180;60;0mgrad_norm:  0.5039  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 157,459  [36mtflops: 11.27  [35mmfu: 3.61%[39m
+[rank0]:[titan] 2026-05-17 20:26:10,103 - root - INFO - [31mstep: 78  [32mloss:  2.75342  [38;2;180;60;0mgrad_norm:  0.3047  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 159,757  [36mtflops: 11.44  [35mmfu: 3.67%[39m
+[rank0]:[titan] 2026-05-17 20:26:10,189 - root - INFO - [31mstep: 79  [32mloss:  2.91201  [38;2;180;60;0mgrad_norm:  0.2969  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 191,325  [36mtflops: 13.70  [35mmfu: 4.39%[39m
+[rank0]:[titan] 2026-05-17 20:26:10,284 - root - INFO - [31mstep: 80  [32mloss:  2.74100  [38;2;180;60;0mgrad_norm:  0.3965  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 173,008  [36mtflops: 12.38  [35mmfu: 3.97%[39m
+[rank0]:[titan] 2026-05-17 20:26:10,362 - root - INFO - [31mstep: 81  [32mloss:  2.74862  [38;2;180;60;0mgrad_norm:  0.4727  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 211,769  [36mtflops: 15.16  [35mmfu: 4.86%[39m
+[rank0]:[titan] 2026-05-17 20:26:10,434 - root - INFO - [31mstep: 82  [32mloss:  2.77138  [38;2;180;60;0mgrad_norm:  0.4160  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 229,946  [36mtflops: 16.46  [35mmfu: 5.28%[39m
+[rank0]:[titan] 2026-05-17 20:26:10,511 - root - INFO - [31mstep: 83  [32mloss:  2.82932  [38;2;180;60;0mgrad_norm:  0.3105  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 212,323  [36mtflops: 15.20  [35mmfu: 4.87%[39m
+[rank0]:[titan] 2026-05-17 20:26:10,591 - root - INFO - [31mstep: 84  [32mloss:  2.71970  [38;2;180;60;0mgrad_norm:  0.3848  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 207,234  [36mtflops: 14.83  [35mmfu: 4.75%[39m
+[rank0]:[titan] 2026-05-17 20:26:10,664 - root - INFO - [31mstep: 85  [32mloss:  2.75928  [38;2;180;60;0mgrad_norm:  0.2617  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 225,974  [36mtflops: 16.18  [35mmfu: 5.18%[39m
+[rank0]:[titan] 2026-05-17 20:26:10,741 - root - INFO - [31mstep: 86  [32mloss:  2.82210  [38;2;180;60;0mgrad_norm:  0.6055  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 213,744  [36mtflops: 15.30  [35mmfu: 4.90%[39m
+[rank0]:[titan] 2026-05-17 20:26:10,814 - root - INFO - [31mstep: 87  [32mloss:  2.77895  [38;2;180;60;0mgrad_norm:  0.3164  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 224,934  [36mtflops: 16.10  [35mmfu: 5.16%[39m
+[rank0]:[titan] 2026-05-17 20:26:10,878 - root - INFO - [31mstep: 88  [32mloss:  2.85261  [38;2;180;60;0mgrad_norm:  0.3613  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 257,813  [36mtflops: 18.46  [35mmfu: 5.92%[39m
+[rank0]:[titan] 2026-05-17 20:26:10,943 - root - INFO - [31mstep: 89  [32mloss:  2.76081  [38;2;180;60;0mgrad_norm:  0.3574  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 253,207  [36mtflops: 18.13  [35mmfu: 5.81%[39m
+[rank0]:[titan] 2026-05-17 20:26:11,020 - root - INFO - [31mstep: 90  [32mloss:  2.80158  [38;2;180;60;0mgrad_norm:  0.3340  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 214,245  [36mtflops: 15.34  [35mmfu: 4.92%[39m
+[rank0]:[titan] 2026-05-17 20:26:11,095 - root - INFO - [31mstep: 91  [32mloss:  2.72209  [38;2;180;60;0mgrad_norm:  0.1729  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 219,340  [36mtflops: 15.70  [35mmfu: 5.03%[39m
+[rank0]:[titan] 2026-05-17 20:26:11,183 - root - INFO - [31mstep: 92  [32mloss:  2.74779  [38;2;180;60;0mgrad_norm:  0.2334  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 186,809  [36mtflops: 13.37  [35mmfu: 4.29%[39m
+[rank0]:[titan] 2026-05-17 20:26:11,260 - root - INFO - [31mstep: 93  [32mloss:  2.70149  [38;2;180;60;0mgrad_norm:  0.4727  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 213,214  [36mtflops: 15.26  [35mmfu: 4.89%[39m
+[rank0]:[titan] 2026-05-17 20:26:11,348 - root - INFO - [31mstep: 94  [32mloss:  2.74782  [38;2;180;60;0mgrad_norm:  0.2988  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 187,626  [36mtflops: 13.43  [35mmfu: 4.30%[39m
+[rank0]:[titan] 2026-05-17 20:26:11,453 - root - INFO - [31mstep: 95  [32mloss:  2.75389  [38;2;180;60;0mgrad_norm:  0.4199  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 157,182  [36mtflops: 11.25  [35mmfu: 3.61%[39m
+[rank0]:[titan] 2026-05-17 20:26:11,553 - root - INFO - [31mstep: 96  [32mloss:  2.84667  [38;2;180;60;0mgrad_norm:  0.2734  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 164,183  [36mtflops: 11.75  [35mmfu: 3.77%[39m
+[rank0]:[titan] 2026-05-17 20:26:11,658 - root - INFO - [31mstep: 97  [32mloss:  2.78965  [38;2;180;60;0mgrad_norm:  0.2578  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 157,738  [36mtflops: 11.29  [35mmfu: 3.62%[39m
+[rank0]:[titan] 2026-05-17 20:26:11,763 - root - INFO - [31mstep: 98  [32mloss:  3.07907  [38;2;180;60;0mgrad_norm:  0.8594  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 156,352  [36mtflops: 11.19  [35mmfu: 3.59%[39m
+[rank0]:[titan] 2026-05-17 20:26:11,868 - root - INFO - [31mstep: 99  [32mloss:  2.79555  [38;2;180;60;0mgrad_norm:  0.2236  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 157,196  [36mtflops: 11.25  [35mmfu: 3.61%[39m
+[rank0]:[titan] 2026-05-17 20:26:11,871 - root - INFO - [GC] Performing periodic GC collection took 0.00 seconds
+[rank0]:[titan] 2026-05-17 20:26:11,977 - root - INFO - [31mstep: 100  [32mloss:  2.73542  [38;2;180;60;0mgrad_norm:  0.2910  [38;2;54;234;195mmemory:  1.20GiB(3.82%)  [34mtps: 151,173  [36mtflops: 10.82  [35mmfu: 3.47%[39m
+[rank0]:[titan] 2026-05-17 20:26:11,978 - root - INFO - Sleeping 2 seconds for other ranks to complete
+[rank0]:[titan] 2026-05-17 20:26:13,978 - root - INFO - Training completed
+[rank0]:[titan] 2026-05-17 20:26:14,510 - root - INFO - Process group destroyed

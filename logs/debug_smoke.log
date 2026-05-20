@@ -1,0 +1,190 @@
++ NGPU=8
++ export LOG_RANK=0
++ LOG_RANK=0
++ MODULE=llama3
++ CONFIG=llama3_debugmodel
++ COMM_MODE=
++ TORCHFT_LIGHTHOUSE=http://localhost:29510
++ '[' -n '' ']'
++ PYTORCH_ALLOC_CONF=expandable_segments:True
++ TORCHFT_LIGHTHOUSE=http://localhost:29510
++ torchrun --nproc_per_node=8 --rdzv_backend c10d --rdzv_endpoint=localhost:0 --local-ranks-filter 0 --role rank --tee 3 -m torchtitan.train --module llama3 --config llama3_debugmodel
+W0517 18:57:55.386000 1697 site-packages/torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 1729 closing signal SIGTERM
+W0517 18:57:55.386000 1697 site-packages/torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 1730 closing signal SIGTERM
+W0517 18:57:55.387000 1697 site-packages/torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 1731 closing signal SIGTERM
+W0517 18:57:55.388000 1697 site-packages/torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 1733 closing signal SIGTERM
+W0517 18:57:55.388000 1697 site-packages/torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 1734 closing signal SIGTERM
+W0517 18:57:55.389000 1697 site-packages/torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 1735 closing signal SIGTERM
+W0517 18:57:55.389000 1697 site-packages/torch/distributed/elastic/multiprocessing/api.py:1014] Sending process 1736 closing signal SIGTERM
+E0517 18:57:55.683000 1697 site-packages/torch/distributed/elastic/multiprocessing/api.py:988] failed (exitcode: 1) local_rank: 3 (pid: 1732) of binary: /root/autodl-tmp/envs/torchtitan/bin/python3.11
+E0517 18:57:55.696000 1697 site-packages/torch/distributed/elastic/multiprocessing/errors/error_handler.py:145] no error file defined for parent, to copy child error file (/tmp/torchelastic_y8nnhafv/none_pwjsm6zn/attempt_0/3/error.json)
+[rank0]:[titan] 2026-05-17 18:57:54,698 - root - INFO - torchtitan version: 0.2.2 (0.0.0 means __version__ is not defined correctly).
+[rank0]:[titan] 2026-05-17 18:57:54,760 - torchtitan.observability.structured_logger.jsonl_handler - INFO - Structured logging -> JSONL: /root/autodl-tmp/torchtitan/outputs/structured_logs/training.global_rank_0.20260517-185754-DJDVMA.jsonl
+[rank0]:[titan] 2026-05-17 18:57:54,896 - root - WARNING - ENV[TORCH_NCCL_ASYNC_ERROR_HANDLING] = 1 will be overridden to 3 based on job config
+[rank0]:[titan] 2026-05-17 18:57:54,940 - root - INFO - Building device mesh with parallelism: pp=1, dp_replicate=1, dp_shard=8, cp=1, tp=1, ep=1
+[rank0]:[titan] 2026-05-17 18:57:54,980 - root - INFO - Successfully created meshes with active dimensions: ['batch', 'loss', 'fsdp', 'efsdp']
+[rank0]:[titan] 2026-05-17 18:57:54,980 - root - INFO - [GC] Initial GC collection took 0.00 seconds
+Traceback (most recent call last):
+  File "/root/autodl-tmp/envs/torchtitan/bin/torchrun", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/root/autodl-tmp/envs/torchtitan/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 367, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/envs/torchtitan/lib/python3.11/site-packages/torch/distributed/run.py", line 1028, in main
+    run(args)
+  File "/root/autodl-tmp/envs/torchtitan/lib/python3.11/site-packages/torch/distributed/run.py", line 1019, in run
+    elastic_launch(
+  File "/root/autodl-tmp/envs/torchtitan/lib/python3.11/site-packages/torch/distributed/launcher/api.py", line 194, in __call__
+    return launch_agent(
+           ^^^^^^^^^^^^^
+  File "/root/autodl-tmp/envs/torchtitan/lib/python3.11/site-packages/torch/distributed/launcher/api.py", line 383, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+torchtitan.train FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-05-17_18:57:55
+  host      : localhost
+  rank      : 0 (local_rank: 0)
+  exitcode  : -15 (pid: 1729)  (SIGTERM)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 1729
+[2]:
+  time      : 2026-05-17_18:57:54
+  host      : localhost
+  rank      : 1 (local_rank: 1)
+  exitcode  : -15 (pid: 1730)  (SIGTERM)
+  error_file: /tmp/torchelastic_y8nnhafv/none_pwjsm6zn/attempt_0/1/error.json
+  traceback : Traceback (most recent call last):
+    File "/root/autodl-tmp/envs/torchtitan/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 367, in wrapper
+      return f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+    File "/root/autodl-tmp/torchtitan/torchtitan/trainer.py", line 205, in __init__
+      device_module.set_device(self.device)
+    File "/root/autodl-tmp/envs/torchtitan/lib/python3.11/site-packages/torch/cuda/__init__.py", line 685, in set_device
+      torch._C._cuda_setDevice(device)
+  torch.AcceleratorError: CUDA error: invalid device ordinal
+  GPU device may be out of range, do you have enough GPUs?
+  For more detailed error information, run with CUDA_LOG_FILE=stderr
+  
+  
+[3]:
+  time      : 2026-05-17_18:57:54
+  host      : localhost
+  rank      : 2 (local_rank: 2)
+  exitcode  : 1 (pid: 1731) 
+  error_file: /tmp/torchelastic_y8nnhafv/none_pwjsm6zn/attempt_0/2/error.json
+  traceback : Traceback (most recent call last):
+    File "/root/autodl-tmp/envs/torchtitan/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 367, in wrapper
+      return f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+    File "/root/autodl-tmp/torchtitan/torchtitan/trainer.py", line 205, in __init__
+      device_module.set_device(self.device)
+    File "/root/autodl-tmp/envs/torchtitan/lib/python3.11/site-packages/torch/cuda/__init__.py", line 685, in set_device
+      torch._C._cuda_setDevice(device)
+  torch.AcceleratorError: CUDA error: invalid device ordinal
+  GPU device may be out of range, do you have enough GPUs?
+  For more detailed error information, run with CUDA_LOG_FILE=stderr
+  
+  
+[4]:
+  time      : 2026-05-17_18:57:54
+  host      : localhost
+  rank      : 4 (local_rank: 4)
+  exitcode  : -15 (pid: 1733)  (SIGTERM)
+  error_file: /tmp/torchelastic_y8nnhafv/none_pwjsm6zn/attempt_0/4/error.json
+  traceback : Traceback (most recent call last):
+    File "/root/autodl-tmp/envs/torchtitan/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 367, in wrapper
+      return f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+    File "/root/autodl-tmp/torchtitan/torchtitan/trainer.py", line 205, in __init__
+      device_module.set_device(self.device)
+    File "/root/autodl-tmp/envs/torchtitan/lib/python3.11/site-packages/torch/cuda/__init__.py", line 685, in set_device
+      torch._C._cuda_setDevice(device)
+  torch.AcceleratorError: CUDA error: invalid device ordinal
+  GPU device may be out of range, do you have enough GPUs?
+  For more detailed error information, run with CUDA_LOG_FILE=stderr
+  
+  
+[5]:
+  time      : 2026-05-17_18:57:54
+  host      : localhost
+  rank      : 5 (local_rank: 5)
+  exitcode  : -15 (pid: 1734)  (SIGTERM)
+  error_file: /tmp/torchelastic_y8nnhafv/none_pwjsm6zn/attempt_0/5/error.json
+  traceback : Traceback (most recent call last):
+    File "/root/autodl-tmp/envs/torchtitan/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 367, in wrapper
+      return f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+    File "/root/autodl-tmp/torchtitan/torchtitan/trainer.py", line 205, in __init__
+      device_module.set_device(self.device)
+    File "/root/autodl-tmp/envs/torchtitan/lib/python3.11/site-packages/torch/cuda/__init__.py", line 685, in set_device
+      torch._C._cuda_setDevice(device)
+  torch.AcceleratorError: CUDA error: invalid device ordinal
+  GPU device may be out of range, do you have enough GPUs?
+  For more detailed error information, run with CUDA_LOG_FILE=stderr
+  
+  
+[6]:
+  time      : 2026-05-17_18:57:54
+  host      : localhost
+  rank      : 6 (local_rank: 6)
+  exitcode  : 1 (pid: 1735) 
+  error_file: /tmp/torchelastic_y8nnhafv/none_pwjsm6zn/attempt_0/6/error.json
+  traceback : Traceback (most recent call last):
+    File "/root/autodl-tmp/envs/torchtitan/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 367, in wrapper
+      return f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+    File "/root/autodl-tmp/torchtitan/torchtitan/trainer.py", line 205, in __init__
+      device_module.set_device(self.device)
+    File "/root/autodl-tmp/envs/torchtitan/lib/python3.11/site-packages/torch/cuda/__init__.py", line 685, in set_device
+      torch._C._cuda_setDevice(device)
+  torch.AcceleratorError: CUDA error: invalid device ordinal
+  GPU device may be out of range, do you have enough GPUs?
+  For more detailed error information, run with CUDA_LOG_FILE=stderr
+  
+  
+[7]:
+  time      : 2026-05-17_18:57:54
+  host      : localhost
+  rank      : 7 (local_rank: 7)
+  exitcode  : -15 (pid: 1736)  (SIGTERM)
+  error_file: /tmp/torchelastic_y8nnhafv/none_pwjsm6zn/attempt_0/7/error.json
+  traceback : Traceback (most recent call last):
+    File "/root/autodl-tmp/envs/torchtitan/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 367, in wrapper
+      return f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+    File "/root/autodl-tmp/torchtitan/torchtitan/trainer.py", line 205, in __init__
+      device_module.set_device(self.device)
+    File "/root/autodl-tmp/envs/torchtitan/lib/python3.11/site-packages/torch/cuda/__init__.py", line 685, in set_device
+      torch._C._cuda_setDevice(device)
+  torch.AcceleratorError: CUDA error: invalid device ordinal
+  GPU device may be out of range, do you have enough GPUs?
+  For more detailed error information, run with CUDA_LOG_FILE=stderr
+  
+  
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-05-17_18:57:54
+  host      : localhost
+  rank      : 3 (local_rank: 3)
+  exitcode  : 1 (pid: 1732) 
+  error_file: /tmp/torchelastic_y8nnhafv/none_pwjsm6zn/attempt_0/3/error.json
+  traceback : Traceback (most recent call last):
+    File "/root/autodl-tmp/envs/torchtitan/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 367, in wrapper
+      return f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+    File "/root/autodl-tmp/torchtitan/torchtitan/trainer.py", line 205, in __init__
+      device_module.set_device(self.device)
+    File "/root/autodl-tmp/envs/torchtitan/lib/python3.11/site-packages/torch/cuda/__init__.py", line 685, in set_device
+      torch._C._cuda_setDevice(device)
+  torch.AcceleratorError: CUDA error: invalid device ordinal
+  GPU device may be out of range, do you have enough GPUs?
+  For more detailed error information, run with CUDA_LOG_FILE=stderr
+  
+  
+============================================================

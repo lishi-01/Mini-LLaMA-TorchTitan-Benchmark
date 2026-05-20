@@ -1,0 +1,52 @@
++ NGPU=1
++ export LOG_RANK=0
++ LOG_RANK=0
++ MODULE=llama3
++ CONFIG=llama3_debugmodel
++ COMM_MODE=
++ TORCHFT_LIGHTHOUSE=http://localhost:29510
++ '[' -n '' ']'
++ PYTORCH_ALLOC_CONF=expandable_segments:True
++ TORCHFT_LIGHTHOUSE=http://localhost:29510
++ torchrun --nproc_per_node=1 --rdzv_backend c10d --rdzv_endpoint=localhost:0 --local-ranks-filter 0 --role rank --tee 3 -m torchtitan.train --module llama3 --config llama3_debugmodel
+[rank0]:
+[rank0]:Generating train split: 0 examples [00:00, ? examples/s][rank0]:
+[rank0]:Generating train split: 2000 examples [00:00, 65239.36 examples/s]
+[rank0]:/root/autodl-tmp/envs/torchtitan/lib/python3.11/site-packages/torchdata/stateful_dataloader/stateful_dataloader.py:379: UserWarning: 'set_vital' is deprecated, please do not call
+[rank0]:  torch.set_vital("Dataloader", "enabled", "True")  # type: ignore[attr-defined]
+[rank0]:[titan] 2026-05-17 19:04:22,291 - root - INFO - torchtitan version: 0.2.2 (0.0.0 means __version__ is not defined correctly).
+[rank0]:[titan] 2026-05-17 19:04:22,352 - torchtitan.observability.structured_logger.jsonl_handler - INFO - Structured logging -> JSONL: /root/autodl-tmp/torchtitan/outputs/structured_logs/training.global_rank_0.20260517-190422-XBE2BV.jsonl
+[rank0]:[titan] 2026-05-17 19:04:22,479 - root - WARNING - ENV[TORCH_NCCL_ASYNC_ERROR_HANDLING] = 1 will be overridden to 3 based on job config
+[rank0]:[titan] 2026-05-17 19:04:22,520 - root - INFO - [GC] Initial GC collection took 0.00 seconds
+[rank0]:[titan] 2026-05-17 19:04:22,520 - root - INFO - Loading tokenizer from tokenizer.json
+[rank0]:[titan] 2026-05-17 19:04:22,525 - root - INFO - Preparing c4_test dataset from tests/assets/c4_test
+[rank0]:[titan] 2026-05-17 19:04:22,632 - root - INFO - Building llama3 debugmodel
+[rank0]:[titan] 2026-05-17 19:04:22,651 - root - INFO - CUDA capacity: NVIDIA GeForce RTX 5090 with 31.36GiB memory
+[rank0]:[titan] 2026-05-17 19:04:22,653 - root - WARNING - Error running lspci: [Errno 2] No such file or directory: 'lspci', fallback to use device_name
+[rank0]:[titan] 2026-05-17 19:04:22,653 - root - WARNING - Peak flops undefined for: NVIDIA GeForce RTX 5090, fallback to A100
+[rank0]:[titan] 2026-05-17 19:04:22,653 - root - INFO - [34mModel llama3 debugmodel [31msize: 6,163,712 total parameters[39m
+[rank0]:[titan] 2026-05-17 19:04:22,661 - root - INFO - Applied selective activation checkpointing to the model
+[rank0]:[titan] 2026-05-17 19:04:22,661 - root - INFO - Building device mesh with parallelism: pp=1, dp_replicate=1, dp_shard=1, cp=1, tp=1, ep=1
+[rank0]:[titan] 2026-05-17 19:04:22,684 - root - INFO - Successfully created meshes with active dimensions: []
+[rank0]:[titan] 2026-05-17 19:04:22,703 - root - INFO - Applied FSDP to the model
+[rank0]:[titan] 2026-05-17 19:04:23,281 - root - WARNING - Error running lspci: [Errno 2] No such file or directory: 'lspci', fallback to use device_name
+[rank0]:[titan] 2026-05-17 19:04:23,281 - root - WARNING - Peak flops undefined for: NVIDIA GeForce RTX 5090, fallback to A100
+[rank0]:[titan] 2026-05-17 19:04:23,281 - root - INFO - Peak FLOPS used for computing MFU: 3.120e+14
+[rank0]:[titan] 2026-05-17 19:04:23,282 - root - INFO - CUDA memory usage for model: 0.04GiB(0.13%)
+[rank0]:[titan] 2026-05-17 19:04:23,282 - root - WARNING - model.safetensors.index.json not found at hf_assets_path: ./tests/assets/tokenizer/model.safetensors.index.json.                     Defaulting to saving a single safetensors file if checkpoint is saved in HF format
+[rank0]:[titan] 2026-05-17 19:04:23,286 - root - INFO - Trainer is initialized with local batch size 8, global batch size 8, gradient accumulation steps 1, sequence length 2048, total steps 10 (warmup 2)
+[rank0]:[titan] 2026-05-17 19:04:23,287 - root - INFO - Training starts at step 1
+[rank0]:[titan] 2026-05-17 19:04:24,471 - root - INFO - [31mstep:  1  [32mloss:  8.14511  [38;2;180;60;0mgrad_norm:  1.5315  [38;2;54;234;195mmemory:  0.72GiB(2.31%)  [34mtps: 9,012  [36mtflops: 0.65  [35mmfu: 0.21%[39m
+[rank0]:[titan] 2026-05-17 19:04:24,471 - root - INFO - Synchronizing and adjusting timeout for all ProcessGroups to 0:01:40
+[rank0]:[titan] 2026-05-17 19:04:24,565 - root - INFO - [31mstep:  2  [32mloss:  7.84996  [38;2;180;60;0mgrad_norm:  1.6151  [38;2;54;234;195mmemory:  0.74GiB(2.37%)  [34mtps: 175,235  [36mtflops: 12.54  [35mmfu: 4.02%[39m
+[rank0]:[titan] 2026-05-17 19:04:24,669 - root - INFO - [31mstep:  3  [32mloss:  7.04033  [38;2;180;60;0mgrad_norm:  1.9882  [38;2;54;234;195mmemory:  0.74GiB(2.37%)  [34mtps: 156,600  [36mtflops: 11.21  [35mmfu: 3.59%[39m
+[rank0]:[titan] 2026-05-17 19:04:24,799 - root - INFO - [31mstep:  4  [32mloss:  6.19274  [38;2;180;60;0mgrad_norm:  2.3431  [38;2;54;234;195mmemory:  0.74GiB(2.37%)  [34mtps: 126,951  [36mtflops: 9.09  [35mmfu: 2.91%[39m
+[rank0]:[titan] 2026-05-17 19:04:24,935 - root - INFO - [31mstep:  5  [32mloss:  5.17927  [38;2;180;60;0mgrad_norm:  2.4278  [38;2;54;234;195mmemory:  0.74GiB(2.37%)  [34mtps: 120,851  [36mtflops: 8.65  [35mmfu: 2.77%[39m
+[rank0]:[titan] 2026-05-17 19:04:25,085 - root - INFO - [31mstep:  6  [32mloss:  4.70354  [38;2;180;60;0mgrad_norm:  2.3896  [38;2;54;234;195mmemory:  0.74GiB(2.37%)  [34mtps: 109,172  [36mtflops: 7.82  [35mmfu: 2.50%[39m
+[rank0]:[titan] 2026-05-17 19:04:25,234 - root - INFO - [31mstep:  7  [32mloss:  4.40151  [38;2;180;60;0mgrad_norm:  2.3810  [38;2;54;234;195mmemory:  0.74GiB(2.37%)  [34mtps: 110,715  [36mtflops: 7.93  [35mmfu: 2.54%[39m
+[rank0]:[titan] 2026-05-17 19:04:25,379 - root - INFO - [31mstep:  8  [32mloss:  4.19839  [38;2;180;60;0mgrad_norm:  2.0170  [38;2;54;234;195mmemory:  0.74GiB(2.37%)  [34mtps: 113,437  [36mtflops: 8.12  [35mmfu: 2.60%[39m
+[rank0]:[titan] 2026-05-17 19:04:25,539 - root - INFO - [31mstep:  9  [32mloss:  4.61878  [38;2;180;60;0mgrad_norm:  1.5252  [38;2;54;234;195mmemory:  0.74GiB(2.37%)  [34mtps: 102,933  [36mtflops: 7.37  [35mmfu: 2.36%[39m
+[rank0]:[titan] 2026-05-17 19:04:25,691 - root - INFO - [31mstep: 10  [32mloss:  4.03549  [38;2;180;60;0mgrad_norm:  1.7958  [38;2;54;234;195mmemory:  0.74GiB(2.37%)  [34mtps: 107,617  [36mtflops: 7.70  [35mmfu: 2.47%[39m
+[rank0]:[titan] 2026-05-17 19:04:25,692 - root - INFO - Sleeping 2 seconds for other ranks to complete
+[rank0]:[titan] 2026-05-17 19:04:27,692 - root - INFO - Training completed
+[rank0]:[titan] 2026-05-17 19:04:28,039 - root - INFO - Process group destroyed
